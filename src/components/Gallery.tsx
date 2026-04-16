@@ -11,7 +11,7 @@ const images = [
   },
   {
     src: 'https://images.pexels.com/photos/2076596/pexels-photo-2076596.jpeg?auto=compress&cs=tinysrgb&w=600',
-    label: 'Beard Detail',
+    label: 'Detail Jenggot',
     span: 'col-span-1 row-span-1',
   },
   {
@@ -21,7 +21,7 @@ const images = [
   },
   {
     src: 'https://images.pexels.com/photos/3998422/pexels-photo-3998422.jpeg?auto=compress&cs=tinysrgb&w=600',
-    label: 'Signature Style',
+    label: 'Gaya Signature',
     span: 'col-span-1 row-span-1',
   },
 ];
@@ -32,21 +32,21 @@ export default function Gallery() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="h-px w-10 bg-amber-500" />
-              <span className="text-amber-500 text-xs font-bold tracking-[0.25em] uppercase">
-                Our Work
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-px w-12 bg-amber-500" />
+              <span className="text-amber-500 text-xs font-bold tracking-[0.3em] uppercase">
+                Karya Kami
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black leading-tight">
-              Cuts That
+              Potongan yang
               <br />
-              <span className="text-amber-500">Speak Volumes</span>
+              <span className="text-amber-500">Berbicara Sendiri</span>
             </h2>
           </div>
           <p className="text-zinc-500 max-w-xs text-sm leading-relaxed">
-            Every style in our gallery is a testament to precision, creativity,
-            and the art of barbering done right.
+            Setiap gaya dalam galeri kami adalah bukti presisi, kreativitas,
+            dan seni barbering yang dikerjakan dengan benar.
           </p>
         </div>
 
@@ -59,13 +59,16 @@ export default function Gallery() {
               <img
                 src={img.src}
                 alt={img.label}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/60 transition-all duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <span className="text-white font-bold text-sm tracking-wider uppercase">
-                  {img.label}
-                </span>
+              <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/65 transition-all duration-400" />
+              <div className="absolute inset-0 flex items-end p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-400">
+                <div>
+                  <span className="text-white font-bold text-sm tracking-wider uppercase block">
+                    {img.label}
+                  </span>
+                  <div className="h-px w-8 bg-amber-500 mt-1.5" />
+                </div>
               </div>
             </div>
           ))}

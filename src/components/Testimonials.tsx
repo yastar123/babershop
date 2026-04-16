@@ -7,23 +7,23 @@ const testimonials = [
     image:
       'https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=100',
     rating: 5,
-    text: "I've been coming to NobleCut for 3 years and I wouldn't go anywhere else. The attention to detail is unmatched — they remember exactly how I like my fade every single time.",
+    text: 'Sudah 3 tahun saya setia ke NobleCut dan tidak akan pindah ke tempat lain. Perhatian mereka terhadap detail sangat luar biasa — mereka selalu ingat persis bagaimana saya suka fade saya setiap kali.',
   },
   {
     name: 'Dimas Santoso',
-    role: 'Financial Analyst',
+    role: 'Analis Keuangan',
     image:
       'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100',
     rating: 5,
-    text: "The hot towel shave experience here is like nothing else. It's not just a grooming session — it's 50 minutes of pure relaxation. I walk out feeling like a new man.",
+    text: 'Pengalaman hot towel shave di sini tidak ada duanya. Ini bukan sekadar sesi grooming — ini adalah 50 menit relaksasi total. Saya keluar merasa seperti orang baru yang penuh percaya diri.',
   },
   {
     name: 'Bima Prakoso',
-    role: 'Entrepreneur',
+    role: 'Pengusaha',
     image:
       'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100',
     rating: 5,
-    text: "The full grooming package before my wedding was absolutely perfect. The team made sure every detail was flawless. I've been a loyal client ever since — highly recommended.",
+    text: 'Full grooming package sebelum pernikahan saya benar-benar sempurna. Tim memastikan setiap detail tanpa cela. Sejak saat itu saya jadi pelanggan setia — sangat direkomendasikan!',
   },
 ];
 
@@ -32,17 +32,17 @@ export default function Testimonials() {
     <section id="testimonials" className="py-28 bg-zinc-900">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="h-px w-10 bg-amber-500" />
-            <span className="text-amber-500 text-xs font-bold tracking-[0.25em] uppercase">
-              Client Stories
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="h-px w-12 bg-amber-500" />
+            <span className="text-amber-500 text-xs font-bold tracking-[0.3em] uppercase">
+              Cerita Pelanggan
             </span>
-            <div className="h-px w-10 bg-amber-500" />
+            <div className="h-px w-12 bg-amber-500" />
           </div>
           <h2 className="text-4xl md:text-5xl font-black">
-            Words From Our
+            Kata Mereka yang
             <br />
-            <span className="text-amber-500">Loyal Clients</span>
+            <span className="text-amber-500">Percaya pada Kami</span>
           </h2>
         </div>
 
@@ -52,13 +52,13 @@ export default function Testimonials() {
               key={t.name}
               className={`relative p-8 flex flex-col gap-6 transition-all duration-300 ${
                 i === 1
-                  ? 'bg-amber-500'
-                  : 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700'
+                  ? 'bg-amber-500 shadow-xl shadow-amber-500/20'
+                  : 'bg-zinc-800 hover:bg-zinc-750 border border-zinc-700 hover:border-zinc-600 hover:-translate-y-1'
               }`}
             >
               <Quote
-                size={32}
-                className={`${i === 1 ? 'text-zinc-950/20' : 'text-amber-500/20'} absolute top-6 right-6`}
+                size={36}
+                className={`${i === 1 ? 'text-zinc-950/15' : 'text-amber-500/15'} absolute top-6 right-6`}
               />
 
               <div className="flex items-center gap-1">
@@ -79,11 +79,11 @@ export default function Testimonials() {
                 "{t.text}"
               </p>
 
-              <div className="flex items-center gap-3 mt-auto pt-4 border-t border-black/10">
+              <div className={`flex items-center gap-3 mt-auto pt-5 border-t ${i === 1 ? 'border-zinc-950/15' : 'border-zinc-700'}`}>
                 <img
                   src={t.image}
                   alt={t.name}
-                  className="w-10 h-10 rounded-full object-cover"
+                  className="w-11 h-11 rounded-full object-cover ring-2 ring-offset-2 ring-offset-transparent ring-transparent"
                 />
                 <div>
                   <div
@@ -94,7 +94,7 @@ export default function Testimonials() {
                     {t.name}
                   </div>
                   <div
-                    className={`text-xs ${
+                    className={`text-xs mt-0.5 ${
                       i === 1 ? 'text-zinc-800' : 'text-zinc-600'
                     }`}
                   >
@@ -106,18 +106,18 @@ export default function Testimonials() {
           ))}
         </div>
 
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-zinc-700">
+        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-zinc-700/60">
           {[
-            { value: '4.9', label: 'Google Rating' },
-            { value: '50K+', label: 'Clients Served' },
-            { value: '98%', label: 'Return Rate' },
-            { value: '12+', label: 'Years of Trust' },
+            { value: '4.9', label: 'Rating Google' },
+            { value: '50K+', label: 'Pelanggan Dilayani' },
+            { value: '98%', label: 'Tingkat Kembali' },
+            { value: '12+', label: 'Tahun Kepercayaan' },
           ].map((stat) => (
             <div
               key={stat.label}
-              className="bg-zinc-900 py-8 text-center"
+              className="bg-zinc-900 py-9 text-center group hover:bg-zinc-800 transition-colors duration-300"
             >
-              <div className="text-3xl md:text-4xl font-black text-amber-500 mb-1">
+              <div className="text-3xl md:text-4xl font-black text-amber-500 mb-1.5 group-hover:scale-110 transition-transform duration-300">
                 {stat.value}
               </div>
               <div className="text-xs text-zinc-500 tracking-widest uppercase">
