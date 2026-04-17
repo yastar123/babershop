@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import MarqueeStrip from './components/MarqueeStrip';
 import Services from './components/Services';
 import About from './components/About';
 import Gallery from './components/Gallery';
@@ -14,22 +16,28 @@ function App() {
   useScrollReveal();
 
   useEffect(() => {
-    const handleScroll = () => {
+    const onScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <div className="bg-zinc-950 text-white overflow-x-hidden">
+    <div className="bg-[#050505] text-white overflow-x-hidden">
+      {/* Scroll progress */}
       <div
-        className="fixed top-0 left-0 z-[9999] h-[2px] bg-amber-500 transition-all duration-75 ease-linear"
-        style={{ width: `${progress}%` }}
+        className="fixed top-0 left-0 z-[9999] h-[2px] bg-amber-500"
+        style={{ width: `${progress}%`, transition: 'width 80ms linear' }}
       />
+
+      {/* Custom cursor */}
+      <Cursor />
+
       <Navbar />
       <Hero />
+      <MarqueeStrip />
       <Services />
       <About />
       <Gallery />

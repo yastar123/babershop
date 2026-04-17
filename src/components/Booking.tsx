@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, Clock, User, Scissors, CheckCircle, Phone, Star } from 'lucide-react';
+import { Calendar, Clock, User, Scissors, CheckCircle, Phone, Star, ChevronDown } from 'lucide-react';
 
 const services = [
   'Signature Haircut',
@@ -17,65 +17,47 @@ const timeSlots = [
 ];
 
 const perks = [
-  {
-    icon: Calendar,
-    title: 'Jadwal Fleksibel',
-    desc: 'Buka 7 hari seminggu, pukul 09:00 – 20:00. Slot hari yang sama tersedia.',
-  },
-  {
-    icon: User,
-    title: 'Pilih Barbermu',
-    desc: 'Pilih barber yang gayanya paling cocok dengan seleramu.',
-  },
-  {
-    icon: Phone,
-    title: 'Pengingat Otomatis',
-    desc: 'Notifikasi pengingat 24 jam dan 1 jam sebelum sesi perawatanmu.',
-  },
-  {
-    icon: Clock,
-    title: 'Tanpa Antri Panjang',
-    desc: 'Pesan online, datang tepat waktu. Tidak ada waktu yang terbuang.',
-  },
+  { icon: Calendar, title: 'Jadwal Fleksibel', desc: 'Buka 7 hari, pukul 09:00 – 20:00. Slot hari yang sama tersedia.' },
+  { icon: User, title: 'Pilih Barbermu', desc: 'Pilih barber yang gayanya paling cocok dengan seleramu.' },
+  { icon: Phone, title: 'Pengingat Otomatis', desc: 'Notifikasi 24 jam & 1 jam sebelum sesi perawatanmu.' },
+  { icon: Clock, title: 'Tanpa Antri', desc: 'Pesan online, datang tepat waktu. Tidak ada waktu terbuang.' },
 ];
+
+const selectClass = 'w-full bg-zinc-900 border border-zinc-800 text-sm px-4 py-3.5 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 text-white appearance-none';
+const inputClass  = 'w-full bg-zinc-900 border border-zinc-800 text-white text-sm px-4 py-3.5 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 placeholder:text-zinc-600';
+const labelClass  = 'block text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500 mb-2';
 
 export default function Booking() {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    service: '',
-    barber: '',
-    date: '',
-    time: '',
+    name: '', phone: '', service: '', barber: '', date: '', time: '',
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
   };
 
   return (
-    <section id="booking" className="py-24 sm:py-32 bg-zinc-950 relative overflow-hidden">
-      {/* Decorative amber glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/3 rounded-full blur-[120px] pointer-events-none" />
+    <section id="booking" className="py-24 sm:py-32 bg-zinc-900 relative overflow-hidden">
+      {/* Decorative glow */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/4 blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-amber-500/3 blur-[120px] pointer-events-none rounded-full" />
+
+      {/* Decorative amber vertical accent */}
+      <div className="absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-transparent via-amber-500/25 to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 xl:gap-24 items-start">
 
           {/* Left info */}
           <div>
             <div className="flex items-center gap-3 mb-6" data-reveal>
-              <div className="h-px w-12 bg-amber-500" />
-              <span className="text-amber-500 text-xs font-bold tracking-[0.3em] uppercase">
-                Reservasi
-              </span>
+              <div className="h-px w-10 bg-amber-500" />
+              <span className="text-amber-500 text-xs font-bold tracking-[0.35em] uppercase">Reservasi</span>
             </div>
 
             <h2 className="text-heading text-white mb-6" data-reveal data-delay="100">
@@ -85,20 +67,19 @@ export default function Booking() {
 
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-10 max-w-md" data-reveal data-delay="150">
               Lewati antrian panjang. Pesan sesimu terlebih dahulu dan masuk
-              seperti VIP. Pemesanan online kami hanya membutuhkan kurang dari 2 menit.
+              seperti VIP. Pemesanan online hanya membutuhkan kurang dari 2 menit.
             </p>
 
-            {/* Perks grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10" data-reveal data-delay="200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-reveal data-delay="200">
               {perks.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="group flex gap-4 items-start p-4 border border-zinc-800 hover:border-amber-500/30 hover:bg-amber-500/3 transition-all duration-300"
+                    className="group flex gap-4 items-start p-4 sm:p-5 border border-zinc-800 bg-zinc-950/50 hover:border-amber-500/25 hover:bg-amber-500/3 transition-all duration-300"
                   >
-                    <div className="mt-0.5 w-10 h-10 shrink-0 flex items-center justify-center bg-amber-500/10 border border-amber-500/20 group-hover:bg-amber-500/15 group-hover:border-amber-500/35 transition-all duration-300">
-                      <Icon size={16} className="text-amber-500" />
+                    <div className="mt-0.5 w-10 h-10 shrink-0 flex items-center justify-center bg-amber-500/8 border border-amber-500/15 group-hover:bg-amber-500/14 group-hover:border-amber-500/30 transition-all duration-300">
+                      <Icon size={15} className="text-amber-500" />
                     </div>
                     <div>
                       <div className="text-sm font-bold text-white mb-1">{item.title}</div>
@@ -110,10 +91,10 @@ export default function Booking() {
             </div>
 
             {/* Rating strip */}
-            <div className="flex items-center gap-4 p-4 border border-zinc-800 bg-zinc-900/50" data-reveal data-delay="250">
+            <div className="flex items-center gap-4 p-4 sm:p-5 border border-zinc-800 bg-zinc-950/50" data-reveal data-delay="250">
               <div className="flex items-center gap-1">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={14} className="fill-amber-500 text-amber-500" />
+                  <Star key={i} size={13} className="fill-amber-500 text-amber-500" />
                 ))}
               </div>
               <div className="h-4 w-px bg-zinc-700" />
@@ -126,14 +107,18 @@ export default function Booking() {
 
           {/* Form card */}
           <div
-            className="bg-zinc-900 border border-zinc-800 p-7 sm:p-9 shadow-2xl shadow-black/40"
+            className="bg-[#0d0d0d] border border-zinc-800 p-7 sm:p-9 shadow-2xl shadow-black/60 relative"
             data-reveal="right"
             data-delay="100"
           >
+            {/* Corner accent */}
+            <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-amber-500/40" />
+            <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-amber-500/40" />
+
             {submitted ? (
-              <div className="flex flex-col items-center justify-center py-14 text-center gap-5">
+              <div className="flex flex-col items-center justify-center py-16 text-center gap-5">
                 <div className="w-20 h-20 bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
-                  <CheckCircle size={38} className="text-amber-500" />
+                  <CheckCircle size={36} className="text-amber-500" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-black text-white mb-2.5">Booking Dikonfirmasi!</h3>
@@ -153,8 +138,8 @@ export default function Booking() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Form header */}
                 <div className="flex items-center gap-3 pb-6 border-b border-zinc-800 mb-1">
-                  <div className="w-8 h-8 bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0">
-                    <Scissors size={14} className="text-amber-500" />
+                  <div className="w-8 h-8 bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+                    <Scissors size={13} className="text-amber-500" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">Buat Janji Temu</h3>
@@ -164,106 +149,65 @@ export default function Booking() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold tracking-widest uppercase text-zinc-500 mb-2">
-                      Nama Lengkap
-                    </label>
+                    <label className={labelClass}>Nama Lengkap</label>
                     <input
-                      type="text"
-                      name="name"
-                      required
-                      value={form.name}
-                      onChange={handleChange}
+                      type="text" name="name" required
+                      value={form.name} onChange={handleChange}
                       placeholder="Nama lengkapmu"
-                      className="w-full bg-zinc-800 border border-zinc-700 text-white text-sm px-4 py-3 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 placeholder:text-zinc-600"
+                      className={inputClass}
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold tracking-widest uppercase text-zinc-500 mb-2">
-                      Nomor Telepon
-                    </label>
+                    <label className={labelClass}>Nomor Telepon</label>
                     <input
-                      type="tel"
-                      name="phone"
-                      required
-                      value={form.phone}
-                      onChange={handleChange}
+                      type="tel" name="phone" required
+                      value={form.phone} onChange={handleChange}
                       placeholder="+62 8xx xxxx xxxx"
-                      className="w-full bg-zinc-800 border border-zinc-700 text-white text-sm px-4 py-3 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 placeholder:text-zinc-600"
+                      className={inputClass}
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase text-zinc-500 mb-2">
-                      Layanan
-                    </label>
-                    <select
-                      name="service"
-                      required
-                      value={form.service}
-                      onChange={handleChange}
-                      className="w-full bg-zinc-800 border border-zinc-700 text-sm px-4 py-3 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 text-white"
-                    >
+                  <div className="relative">
+                    <label className={labelClass}>Layanan</label>
+                    <select name="service" required value={form.service} onChange={handleChange} className={selectClass}>
                       <option value="">Pilih layanan</option>
-                      {services.map((s) => (
-                        <option key={s} value={s}>{s}</option>
-                      ))}
+                      {services.map((s) => <option key={s} value={s}>{s}</option>)}
                     </select>
+                    <ChevronDown size={14} className="absolute right-4 bottom-4 text-zinc-500 pointer-events-none" />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase text-zinc-500 mb-2">
-                      Barber
-                    </label>
-                    <select
-                      name="barber"
-                      value={form.barber}
-                      onChange={handleChange}
-                      className="w-full bg-zinc-800 border border-zinc-700 text-sm px-4 py-3 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 text-white"
-                    >
+                  <div className="relative">
+                    <label className={labelClass}>Barber</label>
+                    <select name="barber" value={form.barber} onChange={handleChange} className={selectClass}>
                       <option value="">Barber mana saja</option>
-                      {barbers.map((b) => (
-                        <option key={b} value={b}>{b}</option>
-                      ))}
+                      {barbers.map((b) => <option key={b} value={b}>{b}</option>)}
                     </select>
+                    <ChevronDown size={14} className="absolute right-4 bottom-4 text-zinc-500 pointer-events-none" />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase text-zinc-500 mb-2">
-                      Tanggal
-                    </label>
+                    <label className={labelClass}>Tanggal</label>
                     <input
-                      type="date"
-                      name="date"
-                      required
-                      value={form.date}
-                      onChange={handleChange}
-                      className="w-full bg-zinc-800 border border-zinc-700 text-white text-sm px-4 py-3 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300"
+                      type="date" name="date" required
+                      value={form.date} onChange={handleChange}
+                      className={inputClass}
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold tracking-widest uppercase text-zinc-500 mb-2">
-                      Waktu
-                    </label>
-                    <select
-                      name="time"
-                      required
-                      value={form.time}
-                      onChange={handleChange}
-                      className="w-full bg-zinc-800 border border-zinc-700 text-sm px-4 py-3 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all duration-300 text-white"
-                    >
+                  <div className="relative">
+                    <label className={labelClass}>Waktu</label>
+                    <select name="time" required value={form.time} onChange={handleChange} className={selectClass}>
                       <option value="">Pilih waktu</option>
-                      {timeSlots.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
+                      {timeSlots.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
+                    <ChevronDown size={14} className="absolute right-4 bottom-4 text-zinc-500 pointer-events-none" />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="btn-shimmer w-full mt-2 py-4 bg-amber-500 text-zinc-950 font-black text-sm tracking-widest uppercase hover:bg-amber-400 hover:shadow-lg hover:shadow-amber-500/30 transition-all duration-300"
+                  className="btn-shimmer w-full mt-2 py-4 bg-amber-500 text-zinc-950 font-black text-sm tracking-widest uppercase hover:bg-amber-400 hover:shadow-[0_12px_40px_rgba(245,158,11,0.35)] transition-all duration-300"
                 >
                   Konfirmasi Pemesanan
                 </button>
