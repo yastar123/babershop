@@ -17,14 +17,14 @@ const hours = [
 export default function Footer() {
   return (
     <footer className="bg-[#050505] border-t border-zinc-900 relative overflow-hidden">
-      {/* Giant watermark — overflow hidden prevents scroll issues */}
+      {/* Giant NOBLECUT watermark — safely contained */}
       <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
         aria-hidden="true"
       >
         <span
           className="font-black text-white/[0.018] whitespace-nowrap leading-none tracking-tighter"
-          style={{ fontSize: 'clamp(4rem, 15vw, 14rem)' }}
+          style={{ fontSize: 'clamp(3rem, 13vw, 12rem)' }}
         >
           NOBLECUT
         </span>
@@ -32,19 +32,19 @@ export default function Footer() {
 
       {/* ── CTA strip ── */}
       <div className="relative border-b border-zinc-900">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-9 sm:py-11">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
-            <div className="flex-1 min-w-0">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 lg:py-12">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="min-w-0 flex-1">
               <p className="text-[10px] font-bold tracking-[0.35em] uppercase text-amber-500 mb-2">
                 Siap Tampil Terbaik?
               </p>
-              <h3 className="text-lg sm:text-2xl font-black text-white leading-snug">
+              <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-white leading-snug">
                 Pesan sesimu sekarang dan rasakan perbedaannya.
               </h3>
             </div>
             <a
               href="#booking"
-              className="btn-shimmer shrink-0 inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 bg-amber-500 text-zinc-950 font-black text-xs sm:text-sm tracking-widest uppercase hover:bg-amber-400 hover:shadow-[0_8px_30px_rgba(245,158,11,0.35)] transition-all duration-300 group"
+              className="btn-shimmer shrink-0 inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 bg-amber-500 text-zinc-950 font-black text-xs sm:text-sm tracking-widest uppercase hover:bg-amber-400 hover:shadow-[0_8px_30px_rgba(245,158,11,0.35)] transition-all duration-300 group"
             >
               Pesan Sekarang
               <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -53,18 +53,21 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* ── Main footer grid ── */}
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-14 lg:py-16">
-        {/* 1 col → 2 col sm → 4 col lg */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
+      {/* ── Main footer — 1 col → 2 col sm → 4 col lg ── */}
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-16">
+        {/*
+          At sm: 2×2 grid — Brand | Services / Hours | Contact
+          At lg: 4 columns equal
+        */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-8">
 
-          {/* Brand — full width on sm (col-span-2), normal on lg */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          {/* Brand — full width on mobile only */}
+          <div className="col-span-2 lg:col-span-1">
             <a href="#" className="inline-flex items-center gap-2.5 mb-4 group">
-              <div className="w-8 h-8 bg-amber-500 flex items-center justify-center group-hover:bg-amber-400 transition-colors duration-300">
+              <div className="w-8 h-8 bg-amber-500 flex items-center justify-center group-hover:bg-amber-400 transition-colors duration-300 shrink-0">
                 <Scissors size={15} className="text-zinc-950 rotate-45" />
               </div>
-              <span className="text-lg font-bold tracking-wider uppercase text-white">
+              <span className="text-base sm:text-lg font-bold tracking-wider uppercase text-white">
                 Noble<span className="text-amber-500">Cut</span>
               </span>
             </a>
@@ -86,7 +89,7 @@ export default function Footer() {
           </div>
 
           {/* Layanan */}
-          <div>
+          <div className="col-span-1">
             <h4 className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400 mb-4 border-accent inline-block pb-1">
               Layanan
             </h4>
@@ -95,9 +98,9 @@ export default function Footer() {
                 <li key={item}>
                   <a
                     href="#services"
-                    className="text-sm text-zinc-600 hover:text-amber-400 transition-colors duration-300 flex items-center group"
+                    className="text-xs sm:text-sm text-zinc-600 hover:text-amber-400 transition-colors duration-300 flex items-center group"
                   >
-                    <span className="w-0 group-hover:w-3.5 overflow-hidden transition-all duration-300 text-amber-500 font-bold text-xs shrink-0">›</span>
+                    <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300 text-amber-500 font-bold text-xs shrink-0">›</span>
                     {item}
                   </a>
                 </li>
@@ -106,50 +109,47 @@ export default function Footer() {
           </div>
 
           {/* Jam Buka */}
-          <div>
+          <div className="col-span-1">
             <h4 className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400 mb-4 border-accent inline-block pb-1">
               Jam Buka
             </h4>
             <ul className="space-y-3">
               {hours.map((item) => (
-                <li key={item.day} className="flex justify-between items-center gap-2">
-                  <span className="text-sm text-zinc-600 shrink-0">{item.day}</span>
-                  <span className="text-sm text-zinc-300 font-medium tabular-nums">{item.time}</span>
+                <li key={item.day} className="flex flex-col xs:flex-row xs:justify-between xs:items-center gap-0.5">
+                  <span className="text-xs sm:text-sm text-zinc-600">{item.day}</span>
+                  <span className="text-xs sm:text-sm text-zinc-300 font-medium tabular-nums">{item.time}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-5 pt-4 border-t border-zinc-900">
+            <div className="mt-4 pt-4 border-t border-zinc-900">
               <span className="inline-flex items-center gap-2 text-xs text-emerald-400 font-bold">
-                <span
-                  className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"
-                  style={{ animation: 'ping-soft 2.2s ease infinite' }}
-                />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" style={{ animation: 'ping-soft 2.2s ease infinite' }} />
                 Sedang Buka
               </span>
             </div>
           </div>
 
           {/* Kontak */}
-          <div>
+          <div className="col-span-2 sm:col-span-1 lg:col-span-1">
             <h4 className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400 mb-4 border-accent inline-block pb-1">
               Kontak
             </h4>
-            <ul className="space-y-3.5">
-              <li className="flex items-start gap-3 group">
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3">
                 <MapPin size={13} className="text-amber-500 mt-0.5 shrink-0" />
-                <span className="text-sm text-zinc-600 leading-relaxed group-hover:text-zinc-400 transition-colors duration-300">
+                <span className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
                   Jl. Sudirman No. 88, Menteng,<br />Jakarta Pusat 10310
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={13} className="text-amber-500 shrink-0" />
-                <a href="tel:+628001234567" className="text-sm text-zinc-600 hover:text-amber-400 transition-colors duration-300">
+                <a href="tel:+628001234567" className="text-xs sm:text-sm text-zinc-600 hover:text-amber-400 transition-colors duration-300">
                   +62 800 1234 567
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={13} className="text-amber-500 shrink-0" />
-                <a href="mailto:halo@noblecut.id" className="text-sm text-zinc-600 hover:text-amber-400 transition-colors duration-300 break-all">
+                <a href="mailto:halo@noblecut.id" className="text-xs sm:text-sm text-zinc-600 hover:text-amber-400 transition-colors duration-300 break-all">
                   halo@noblecut.id
                 </a>
               </li>
@@ -158,8 +158,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 sm:mt-12 pt-5 sm:pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-          <p className="text-xs text-zinc-700 text-center sm:text-left">© 2024 NobleCut. Seluruh hak cipta dilindungi.</p>
+        <div className="mt-10 sm:mt-12 pt-5 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-zinc-700 text-center sm:text-left">
+            © 2024 NobleCut. Seluruh hak cipta dilindungi.
+          </p>
           <div className="flex items-center gap-4 sm:gap-6 text-xs text-zinc-700">
             <a href="#" className="hover:text-zinc-400 transition-colors duration-300">Kebijakan Privasi</a>
             <span className="text-zinc-900">·</span>

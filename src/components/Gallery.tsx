@@ -131,8 +131,8 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Mobile — 2-col grid */}
-        <div className="md:hidden grid grid-cols-2 gap-2" data-reveal>
+        {/* Mobile — 2-col dense grid (dense fills gaps when wide item jumps row) */}
+        <div className="md:hidden grid grid-cols-2 gap-2 [grid-auto-flow:dense]" data-reveal>
           {images.map((img) => (
             <div
               key={img.label}

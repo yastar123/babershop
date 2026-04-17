@@ -103,6 +103,7 @@ body::before {
 [data-delay="100"] { transition-delay: 0.10s; }
 [data-delay="150"] { transition-delay: 0.15s; }
 [data-delay="200"] { transition-delay: 0.20s; }
+[data-delay="250"] { transition-delay: 0.25s; }
 [data-delay="300"] { transition-delay: 0.30s; }
 [data-delay="400"] { transition-delay: 0.40s; }
 [data-delay="500"] { transition-delay: 0.50s; }
@@ -167,6 +168,19 @@ body::before {
 .hero-cta    { animation-delay: 0.78s; }
 .hero-social { animation-delay: 0.94s; }
 
+/* ---- Reduced motion: show all content immediately ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-line {
+    opacity: 1;
+    animation: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ---- Scroll indicator ---- */
 .scroll-indicator-line {
   position: relative;
@@ -214,11 +228,10 @@ body::before {
 
 /* ---- Ambient card glow ---- */
 .card-glow {
-  transition: box-shadow 0.5s ease, transform 0.5s ease, border-color 0.5s ease;
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
 }
 .card-glow:hover {
   box-shadow: 0 28px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(245,158,11,0.12);
-  transform: translateY(-6px);
 }
 
 /* ---- Decorative border accent ---- */
