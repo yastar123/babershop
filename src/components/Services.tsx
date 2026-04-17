@@ -49,15 +49,15 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 sm:py-32 bg-[#050505] relative overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber-500/3 rounded-full blur-[160px] pointer-events-none" />
+    <section id="services" className="py-20 sm:py-28 lg:py-32 bg-[#050505] relative overflow-hidden">
+      {/* Ambient glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/3 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16 lg:mb-20">
           <div data-reveal>
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-10 bg-amber-500" />
               <span className="text-amber-500 text-xs font-bold tracking-[0.35em] uppercase">
                 Apa yang Kami Tawarkan
@@ -68,8 +68,8 @@ export default function Services() {
               <span className="text-gradient">Pria Modern</span>
             </h2>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-end gap-6" data-reveal data-delay="200">
-            <p className="text-zinc-500 max-w-sm leading-relaxed text-sm">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-5 lg:max-w-sm" data-reveal data-delay="200">
+            <p className="text-zinc-500 leading-relaxed text-sm flex-1">
               Setiap layanan dikerjakan oleh barber master berpengalaman,
               menggunakan produk dan peralatan premium pilihan terbaik.
             </p>
@@ -83,7 +83,7 @@ export default function Services() {
           </div>
         </div>
 
-        {/* Cards grid — separated by 1px gap, amber on highlight */}
+        {/* Cards — 1 col mobile, 2 col tablet, 4 col desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-800/60">
           {services.map((service, i) => {
             const Icon = service.icon;
@@ -92,22 +92,22 @@ export default function Services() {
                 key={service.title}
                 data-reveal
                 data-delay={`${i * 100}`}
-                className={`group relative flex flex-col gap-6 p-7 sm:p-8 transition-all duration-500 ${
+                className={`group relative flex flex-col gap-5 p-6 sm:p-7 lg:p-8 transition-colors duration-500 ${
                   service.highlight
                     ? 'bg-amber-500'
-                    : 'bg-[#0d0d0d] hover:bg-zinc-900 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(0,0,0,0.7),0_0_0_1px_rgba(245,158,11,0.10)]'
+                    : 'bg-[#0d0d0d] hover:bg-zinc-900'
                 }`}
               >
-                {/* Large decorative number */}
+                {/* Decorative number */}
                 <span
-                  className={`absolute top-5 right-5 font-black text-[4.5rem] leading-none select-none pointer-events-none tracking-tighter ${
-                    service.highlight ? 'text-zinc-950/10' : 'text-zinc-800/70 group-hover:text-zinc-700/70'
+                  className={`absolute top-5 right-5 font-black text-[4rem] leading-none select-none pointer-events-none tracking-tighter ${
+                    service.highlight ? 'text-zinc-950/10' : 'text-zinc-800/60 group-hover:text-zinc-700/60'
                   } transition-colors duration-300`}
                 >
                   {service.num}
                 </span>
 
-                {/* Tag badge */}
+                {/* Tag */}
                 {service.tag && (
                   <span
                     className={`absolute top-5 left-5 text-[9px] font-black tracking-widest uppercase px-2.5 py-1 ${
@@ -122,61 +122,38 @@ export default function Services() {
 
                 {/* Icon */}
                 <div
-                  className={`mt-8 w-11 h-11 flex items-center justify-center border transition-all duration-300 ${
+                  className={`mt-8 w-10 h-10 flex items-center justify-center border transition-all duration-300 ${
                     service.highlight
                       ? 'border-zinc-950/20 bg-zinc-950/10'
                       : 'border-zinc-800 group-hover:border-amber-500/40 group-hover:bg-amber-500/5'
                   }`}
                 >
-                  <Icon
-                    size={17}
-                    className={service.highlight ? 'text-zinc-950' : 'text-amber-500'}
-                  />
+                  <Icon size={16} className={service.highlight ? 'text-zinc-950' : 'text-amber-500'} />
                 </div>
 
                 {/* Text */}
                 <div className="flex-1">
-                  <h3
-                    className={`text-base font-bold mb-2.5 tracking-tight ${
-                      service.highlight ? 'text-zinc-950' : 'text-white'
-                    }`}
-                  >
+                  <h3 className={`text-sm sm:text-base font-bold mb-2 tracking-tight ${service.highlight ? 'text-zinc-950' : 'text-white'}`}>
                     {service.title}
                   </h3>
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      service.highlight ? 'text-zinc-800' : 'text-zinc-500'
-                    }`}
-                  >
+                  <p className={`text-sm leading-relaxed ${service.highlight ? 'text-zinc-800' : 'text-zinc-500'}`}>
                     {service.description}
                   </p>
                 </div>
 
                 {/* Price + CTA */}
-                <div
-                  className={`flex items-end justify-between pt-5 border-t ${
-                    service.highlight ? 'border-zinc-950/15' : 'border-zinc-800'
-                  }`}
-                >
+                <div className={`flex items-end justify-between pt-5 border-t ${service.highlight ? 'border-zinc-950/15' : 'border-zinc-800'}`}>
                   <div>
-                    <div
-                      className={`font-black text-lg ${
-                        service.highlight ? 'text-zinc-950' : 'text-white'
-                      }`}
-                    >
+                    <div className={`font-black text-base sm:text-lg ${service.highlight ? 'text-zinc-950' : 'text-white'}`}>
                       {service.price}
                     </div>
-                    <div
-                      className={`text-xs mt-0.5 ${
-                        service.highlight ? 'text-zinc-700' : 'text-zinc-600'
-                      }`}
-                    >
+                    <div className={`text-xs mt-0.5 ${service.highlight ? 'text-zinc-700' : 'text-zinc-600'}`}>
                       {service.duration}
                     </div>
                   </div>
                   <a
                     href="#booking"
-                    className={`btn-shimmer text-[10px] font-bold tracking-widest uppercase border px-4 py-2 transition-all duration-300 ${
+                    className={`btn-shimmer text-[10px] font-bold tracking-widest uppercase border px-3 sm:px-4 py-2 transition-all duration-300 ${
                       service.highlight
                         ? 'border-zinc-950/50 text-zinc-950 hover:bg-zinc-950 hover:text-amber-500'
                         : 'border-zinc-700 text-zinc-500 hover:border-amber-500 hover:text-amber-400 hover:bg-amber-500/5'
