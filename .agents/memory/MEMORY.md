@@ -1,0 +1,3 @@
+- [Admin auth pattern](admin-auth-pattern.md) — ProtectedRoute checks session + user_metadata.role==='admin'; any non-admin auth is refused.
+- [Jakarta timezone](jakarta-timezone.md) — Use `toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' })` for WIB date strings, not toISOString (UTC).
+- [Supabase stats counting](supabase-stats.md) — Use `select('*',{count:'exact',head:true})` per filter; never derive counts from a limited data fetch.

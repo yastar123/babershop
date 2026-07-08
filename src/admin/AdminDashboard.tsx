@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, Clock, CheckCircle, XCircle, TrendingUp, RefreshCw } from 'lucide-react';
+import { CalendarDays, Clock, CheckCircle, XCircle, TrendingUp, RefreshCw, AlertTriangle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { supabase, Booking, BookingStatus } from '../lib/supabase';
 
 const STATUS_LABEL: Record<BookingStatus, string> = {
@@ -16,37 +17,69 @@ const STATUS_COLOR: Record<BookingStatus, string> = {
   cancelled: 'bg-red-500/10  text-red-400  border-red-500/20',
 };
 
-export default function AdminDashboard() {
-  const [bookings, setBookings] = useState<Booking[]>([]);
-  const [loading, setLoading] = useState(true);
+interface Stats { total: number; today: number; pending: number; confirmed: number; }
+interface StatError { total?: string; today?: string; pending?: string; confirmed?: string; }
 
-  const fetchBookings = async () => {
+/** Returns today's date in Jakarta time (WIB, UTC+7) as YYYY-MM-DD */
+function getJakartaToday(): string {
+  return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
+}
+
+export default function AdminDashboard() {
+  const [stats, setStats]       = useState<Stats>({ total: 0, today: 0, pending: 0, confirmed: 0 });
+  const [statErrors, setStatErrors] = useState<StatError>({});
+  const [recent, setRecent]     = useState<Booking[]>([]);
+  const [loading, setLoading]   = useState(true);
+  const [recentError, setRecentError] = useState('');
+
+  const fetchData = async () => {
     setLoading(true);
-    const { data } = await supabase
-      .from('bookings')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(50);
-    setBookings(data ?? []);
+    setStatErrors({});
+    setRecentError('');
+
+    const today = getJakartaToday();
+
+    // Run all queries in parallel
+    const [totalRes, todayRes, pendingRes, confirmedRes, recentRes] = await Promise.all([
+      supabase.from('bookings').select('*', { count: 'exact', head: true }),
+      supabase.from('bookings').select('*', { count: 'exact', head: true }).eq('date', today),
+      supabase.from('bookings').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+      supabase.from('bookings').select('*', { count: 'exact', head: true }).eq('status', 'confirmed'),
+      supabase.from('bookings').select('*').order('created_at', { ascending: false }).limit(8),
+    ]);
+
+    // Handle each result individually so partial failures are surfaced
+    const errors: StatError = {};
+    if (totalRes.error)     errors.total     = 'Gagal memuat';
+    if (todayRes.error)     errors.today     = 'Gagal memuat';
+    if (pendingRes.error)   errors.pending   = 'Gagal memuat';
+    if (confirmedRes.error) errors.confirmed = 'Gagal memuat';
+    setStatErrors(errors);
+
+    setStats({
+      total:     totalRes.count     ?? 0,
+      today:     todayRes.count     ?? 0,
+      pending:   pendingRes.count   ?? 0,
+      confirmed: confirmedRes.count ?? 0,
+    });
+
+    if (recentRes.error) {
+      setRecentError(`Gagal memuat reservasi terbaru: ${recentRes.error.message}`);
+    } else {
+      setRecent(recentRes.data ?? []);
+    }
+
     setLoading(false);
   };
 
-  useEffect(() => { fetchBookings(); }, []);
+  useEffect(() => { fetchData(); }, []);
 
-  const today = new Date().toISOString().slice(0, 10);
-  const todayCount   = bookings.filter(b => b.date === today).length;
-  const pendingCount = bookings.filter(b => b.status === 'pending').length;
-  const confirmedCount = bookings.filter(b => b.status === 'confirmed').length;
-  const totalCount   = bookings.length;
-
-  const stats = [
-    { label: 'Total Reservasi', value: totalCount, icon: TrendingUp,   color: 'text-amber-400',  bg: 'bg-amber-500/10  border-amber-500/20'  },
-    { label: 'Hari Ini',        value: todayCount,  icon: CalendarDays, color: 'text-blue-400',   bg: 'bg-blue-500/10   border-blue-500/20'   },
-    { label: 'Menunggu',        value: pendingCount, icon: Clock,       color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
-    { label: 'Dikonfirmasi',    value: confirmedCount, icon: CheckCircle, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
-  ];
-
-  const recent = bookings.slice(0, 8);
+  const statCards = [
+    { key: 'total',     label: 'Total Reservasi', value: stats.total,     icon: TrendingUp,   color: 'text-amber-400',   bg: 'bg-amber-500/10  border-amber-500/20'   },
+    { key: 'today',     label: 'Hari Ini (WIB)',  value: stats.today,     icon: CalendarDays, color: 'text-blue-400',    bg: 'bg-blue-500/10   border-blue-500/20'    },
+    { key: 'pending',   label: 'Menunggu',         value: stats.pending,   icon: Clock,        color: 'text-yellow-400',  bg: 'bg-yellow-500/10 border-yellow-500/20'  },
+    { key: 'confirmed', label: 'Dikonfirmasi',     value: stats.confirmed, icon: CheckCircle,  color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
+  ] as const;
 
   return (
     <div>
@@ -57,26 +90,33 @@ export default function AdminDashboard() {
           <p className="text-zinc-500 text-sm mt-1">Selamat datang di panel admin NobleCut</p>
         </div>
         <button
-          onClick={fetchBookings}
+          onClick={fetchData}
           disabled={loading}
-          aria-label="Refresh data"
+          aria-label="Refresh data dashboard"
           className="flex items-center gap-2 px-4 py-2 border border-zinc-700 text-zinc-400 text-xs font-bold tracking-widest uppercase hover:border-amber-500 hover:text-amber-500 transition-all duration-200 disabled:opacity-40"
         >
-          <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
+          <RefreshCw size={13} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
           Refresh
         </button>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {stats.map(({ label, value, icon: Icon, color, bg }) => (
-          <div key={label} className="bg-[#0d0d0d] border border-zinc-800 p-5">
+        {statCards.map(({ key, label, value, icon: Icon, color, bg }) => (
+          <div key={key} className="bg-[#0d0d0d] border border-zinc-800 p-5">
             <div className={`w-10 h-10 flex items-center justify-center border ${bg} mb-4`}>
-              <Icon size={18} className={color} />
+              <Icon size={18} className={color} aria-hidden="true" />
             </div>
-            <div className="text-3xl font-black text-white mb-1">
-              {loading ? <span className="text-zinc-700">—</span> : value}
-            </div>
+            {statErrors[key] ? (
+              <div className="flex items-center gap-1.5 text-red-400 text-xs mb-1">
+                <AlertTriangle size={12} aria-hidden="true" />
+                {statErrors[key]}
+              </div>
+            ) : (
+              <div className="text-3xl font-black text-white mb-1">
+                {loading ? <span className="text-zinc-700">—</span> : value}
+              </div>
+            )}
             <div className="text-xs text-zinc-500 font-medium">{label}</div>
           </div>
         ))}
@@ -86,18 +126,26 @@ export default function AdminDashboard() {
       <div className="bg-[#0d0d0d] border border-zinc-800">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800">
           <h2 className="text-sm font-bold text-white">Reservasi Terbaru</h2>
-          <a href="/admin/bookings" className="text-xs text-amber-500 hover:text-amber-400 font-medium transition-colors">
+          <Link
+            to="/admin/bookings"
+            className="text-xs text-amber-500 hover:text-amber-400 font-medium transition-colors"
+          >
             Lihat semua →
-          </a>
+          </Link>
         </div>
 
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <div className="w-7 h-7 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-7 h-7 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" aria-label="Memuat..." />
+          </div>
+        ) : recentError ? (
+          <div className="flex items-center gap-2 text-red-400 text-sm px-6 py-10">
+            <AlertTriangle size={16} aria-hidden="true" />
+            {recentError}
           </div>
         ) : recent.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-zinc-600">
-            <XCircle size={32} className="mb-3 opacity-40" />
+            <XCircle size={32} className="mb-3 opacity-40" aria-hidden="true" />
             <p className="text-sm">Belum ada reservasi</p>
           </div>
         ) : (
