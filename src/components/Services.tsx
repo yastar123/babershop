@@ -1,4 +1,4 @@
-import { Scissors, Zap, Smile, Wind, ArrowRight } from 'lucide-react';
+import { Scissors, Zap, Smile, Wind, Sparkles, ArrowRight } from 'lucide-react';
 
 const services = [
   {
@@ -45,6 +45,17 @@ const services = [
     highlight: false,
     tag: 'Hemat 20%',
   },
+  {
+    num: '05',
+    icon: Sparkles,
+    title: 'Perawatan Kulit Kepala',
+    description:
+      'Perawatan mendalam dengan scrub eksfoliasi, serum revitalisasi, dan pijat relaksasi untuk kulit kepala sehat dan rambut kuat.',
+    price: 'Rp 175.000',
+    duration: '60 menit',
+    highlight: false,
+    tag: null,
+  },
 ];
 
 export default function Services() {
@@ -78,13 +89,17 @@ export default function Services() {
               className="btn-shimmer shrink-0 inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-950 bg-amber-500 px-5 py-3 hover:bg-amber-400 transition-all duration-300"
             >
               Pesan Kini
-              <ArrowRight size={12} />
+              <ArrowRight size={12} aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        {/* Cards — 1 col mobile, 2 col tablet, 4 col desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-800/60">
+        {/* Cards — 1 col mobile, 2 col sm, 3 col lg, first row 3 + second row 2 centered */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-800/60"
+          data-reveal
+          data-delay="100"
+        >
           {services.map((service, i) => {
             const Icon = service.icon;
             return (
@@ -103,6 +118,7 @@ export default function Services() {
                   className={`absolute top-5 right-5 font-black text-[4rem] leading-none select-none pointer-events-none tracking-tighter ${
                     service.highlight ? 'text-zinc-950/10' : 'text-zinc-800/60 group-hover:text-zinc-700/60'
                   } transition-colors duration-300`}
+                  aria-hidden="true"
                 >
                   {service.num}
                 </span>
@@ -128,7 +144,7 @@ export default function Services() {
                       : 'border-zinc-800 group-hover:border-amber-500/40 group-hover:bg-amber-500/5'
                   }`}
                 >
-                  <Icon size={16} className={service.highlight ? 'text-zinc-950' : 'text-amber-500'} />
+                  <Icon size={16} className={service.highlight ? 'text-zinc-950' : 'text-amber-500'} aria-hidden="true" />
                 </div>
 
                 {/* Text */}

@@ -43,3 +43,8 @@ externalPort = 80
 [userenv.shared]
 VITE_SUPABASE_ANON_KEY = "sb_publishable_uc79IeRAlGK9s02CItk5og_ZzluKgdt"
 VITE_SUPABASE_URL = "https://wwekewkwsihdywgocakq.supabase.co"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uc79IeRAlGK9s02CItk5og_ZzluKgdt"
+NEXT_PUBLIC_SUPABASE_URL = "https://wwekewkwsihdywgocakq.supabase.co"
+SUPABASE_JWKS_URL = "https://wwekewkwsihdywgocakq.supabase.co/auth/v1/.well-known/jwks.json"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uc79IeRAlGK9s02CItk5og_ZzluKgdt"
+SUPABASE_URL = "https://wwekewkwsihdywgocakq.supabase.co"

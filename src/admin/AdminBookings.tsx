@@ -25,14 +25,21 @@ export default function AdminBookings() {
   const [search, setSearch] = useState('');
   const [updating, setUpdating] = useState<string | null>(null);
 
+  const [fetchError, setFetchError] = useState('');
+
   const fetchBookings = async () => {
     setLoading(true);
-    const { data } = await supabase
+    setFetchError('');
+    const { data, error } = await supabase
       .from('bookings')
       .select('*')
       .order('date', { ascending: false })
       .order('time', { ascending: true });
-    setBookings(data ?? []);
+    if (error) {
+      setFetchError(`Gagal memuat data: ${error.message}`);
+    } else {
+      setBookings(data ?? []);
+    }
     setLoading(false);
   };
 
@@ -82,6 +89,14 @@ export default function AdminBookings() {
           Refresh
         </button>
       </div>
+
+      {/* Fetch error */}
+      {fetchError && (
+        <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 text-red-400 text-sm px-4 py-3 mb-6">
+          <XCircle size={14} aria-hidden="true" className="shrink-0" />
+          {fetchError}
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
