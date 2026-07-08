@@ -57,8 +57,45 @@ Built with React 18, TypeScript, Vite, Tailwind CSS, Lucide icons. All content i
 - **Footer mobile**: `grid-cols-2 lg:grid-cols-4`, brand spans `col-span-2 lg:col-span-1` (first row full width mobile)
 - **Gallery mobile**: `[grid-auto-flow:dense]` fills gaps from wide image
 
+## Admin Panel
+| Route | Description |
+|---|---|
+| `/admin/login` | Admin login page |
+| `/admin/dashboard` | Stats + recent bookings |
+| `/admin/bookings` | Full booking management (confirm/complete/cancel/delete) |
+
+### Demo Admin Credentials
+- **Email:** admin@noblecut.id
+- **Password:** NobleCut@Admin2024!
+
+### Auth
+Supabase Auth — any authenticated user can access admin. Protected via `ProtectedRoute` component.
+
+## Database (Supabase)
+- **Project:** wwekewkwsihdywgocakq.supabase.co
+- **Region:** ap-southeast-2 (Sydney)
+- **Pooler:** aws-0-ap-southeast-2.pooler.supabase.com:6543
+- **Migration:** `migrations/001_initial.sql`
+- **Seeder:** `node scripts/seed.mjs` (requires `SUPABASE_SERVICE_ROLE_KEY` env)
+
+### Tables
+- `public.bookings` — name, phone, service, barber, date, time, status, notes, created_at
+  - RLS: public INSERT (booking form), authenticated SELECT/UPDATE/DELETE (admin)
+
+### Environment Variables
+| Key | Type | Description |
+|---|---|---|
+| `VITE_SUPABASE_URL` | env var | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | env var | Supabase anon/publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret | Service role key (seeder only) |
+
 ## Running the App
 Via "Start application" workflow:
 ```
 npm run dev
+```
+
+### Run Seeder
+```
+SUPABASE_SERVICE_ROLE_KEY=<key> node scripts/seed.mjs
 ```
