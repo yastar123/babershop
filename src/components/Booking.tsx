@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Calendar, Clock, User, Scissors, CheckCircle, Phone, Star, ChevronDown } from 'lucide-react';
+import { Calendar, Clock, User, Scissors, CheckCircle, Phone, Star, ChevronDown, AlertCircle } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 const services = [
   'Signature Haircut',
@@ -29,6 +30,8 @@ const labelClass  = 'block text-[10px] font-bold tracking-[0.2em] uppercase text
 
 export default function Booking() {
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [form, setForm] = useState({
     name: '', phone: '', service: '', barber: '', date: '', time: '',
   });
@@ -36,9 +39,26 @@ export default function Booking() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
-  const handleSubmit = (e: React.FormEvent) => {
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSaving(true);
+    setSaveError('');
+    const { error } = await supabase.from('bookings').insert({
+      name: form.name,
+      phone: form.phone,
+      service: form.service,
+      barber: form.barber || null,
+      date: form.date,
+      time: form.time,
+      status: 'pending',
+    });
+    setSaving(false);
+    if (error) {
+      setSaveError('Gagal menyimpan reservasi. Coba lagi.');
+    } else {
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -136,6 +156,12 @@ export default function Booking() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                {saveError && (
+                  <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-4 py-3">
+                    <AlertCircle size={13} className="shrink-0" />
+                    {saveError}
+                  </div>
+                )}
                 {/* Form header */}
                 <div className="flex items-center gap-3 pb-5 sm:pb-6 border-b border-zinc-800">
                   <div className="w-8 h-8 bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
@@ -193,9 +219,10 @@ export default function Booking() {
 
                 <button
                   type="submit"
-                  className="btn-shimmer w-full py-3.5 sm:py-4 bg-amber-500 text-zinc-950 font-black text-xs sm:text-sm tracking-widest uppercase hover:bg-amber-400 hover:shadow-[0_12px_40px_rgba(245,158,11,0.35)] transition-all duration-300"
+                  disabled={saving}
+                  className="btn-shimmer w-full py-3.5 sm:py-4 bg-amber-500 text-zinc-950 font-black text-xs sm:text-sm tracking-widest uppercase hover:bg-amber-400 hover:shadow-[0_12px_40px_rgba(245,158,11,0.35)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Konfirmasi Pemesanan
+                  {saving ? 'Menyimpan...' : 'Konfirmasi Pemesanan'}
                 </button>
 
                 <p className="text-center text-xs text-zinc-600">

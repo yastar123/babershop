@@ -37,3 +37,9 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_ANON_KEY = "sb_publishable_uc79IeRAlGK9s02CItk5og_ZzluKgdt"
+VITE_SUPABASE_URL = "https://wwekewkwsihdywgocakq.supabase.co"
